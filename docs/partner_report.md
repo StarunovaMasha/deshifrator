@@ -16,4 +16,3 @@
 
 ## Ссылки
 - Сайт Карьерного марафона: https://mospolycareermarafon.ru/april2026
-- Telegram-канал Московского Политеха: https://t.me/mospolytech
