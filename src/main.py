@@ -6,16 +6,15 @@
 # ============================================
 # 1. Шифр Цезаря
 # ============================================
+ALPHABET = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'
+
 def caesar_encrypt(text, shift):
     result = ""
     for char in text.upper():
-        if char.isalpha():
-            shifted = ord(char) + shift
-            if shifted > ord('Я'):
-                shifted -= 32
-            elif shifted < ord('А'):
-                shifted += 32
-            result += chr(shifted)
+        if char in ALPHABET:
+            position = ALPHABET.index(char)
+            new_position = (position + shift) % len(ALPHABET)
+            result += ALPHABET[new_position]
         else:
             result += char
     return result
@@ -32,12 +31,11 @@ def vigenere_encrypt(text, key):
     key = key.upper()
     key_index = 0
     for char in text.upper():
-        if char.isalpha():
-            shift = ord(key[key_index % len(key)]) - ord('А')
-            shifted = ord(char) + shift
-            if shifted > ord('Я'):
-                shifted -= 32
-            result += chr(shifted)
+        if char in ALPHABET:
+            shift = ALPHABET.index(key[key_index % len(key)])
+            position = ALPHABET.index(char)
+            new_position = (position + shift) % len(ALPHABET)
+            result += ALPHABET[new_position]
             key_index += 1
         else:
             result += char
@@ -48,12 +46,11 @@ def vigenere_decrypt(text, key):
     key = key.upper()
     key_index = 0
     for char in text.upper():
-        if char.isalpha():
-            shift = ord(key[key_index % len(key)]) - ord('А')
-            shifted = ord(char) - shift
-            if shifted < ord('А'):
-                shifted += 32
-            result += chr(shifted)
+        if char in ALPHABET:
+            shift = ALPHABET.index(key[key_index % len(key)])
+            position = ALPHABET.index(char)
+            new_position = (position - shift) % len(ALPHABET)
+            result += ALPHABET[new_position]
             key_index += 1
         else:
             result += char
@@ -66,10 +63,10 @@ def vigenere_decrypt(text, key):
 def atbash(text):
     result = ""
     for char in text.upper():
-        if char.isalpha():
-            position = ord(char) - ord('А')
-            reversed_position = 31 - position
-            result += chr(ord('А') + reversed_position)
+        if char in ALPHABET:
+            position = ALPHABET.index(char)
+            reversed_position = len(ALPHABET) - 1 - position
+            result += ALPHABET[reversed_position]
         else:
             result += char
     return result
@@ -80,12 +77,12 @@ def atbash(text):
 # ============================================
 DANCING_MEN = {
     'А': '(^_^)А', 'Б': '(^_^)Б', 'В': '(^_^)В', 'Г': '(^_^)Г', 'Д': '(^_^)Д',
-    'Е': '(^_^)Е', 'Ж': '(^_^)Ж', 'З': '(^_^)З', 'И': '(^_^)И', 'Й': '(^_^)Й',
-    'К': '(^_^)К', 'Л': '(^_^)Л', 'М': '(^_^)М', 'Н': '(^_^)Н', 'О': '(^_^)О',
-    'П': '(^_^)П', 'Р': '(^_^)Р', 'С': '(^_^)С', 'Т': '(^_^)Т', 'У': '(^_^)У',
-    'Ф': '(^_^)Ф', 'Х': '(^_^)Х', 'Ц': '(^_^)Ц', 'Ч': '(^_^)Ч', 'Ш': '(^_^)Ш',
-    'Щ': '(^_^)Щ', 'Ъ': '(^_^)Ъ', 'Ы': '(^_^)Ы', 'Ь': '(^_^)Ь', 'Э': '(^_^)Э',
-    'Ю': '(^_^)Ю', 'Я': '(^_^)Я'
+    'Е': '(^_^)Е', 'Ё': '(^_^)Ё', 'Ж': '(^_^)Ж', 'З': '(^_^)З', 'И': '(^_^)И',
+    'Й': '(^_^)Й', 'К': '(^_^)К', 'Л': '(^_^)Л', 'М': '(^_^)М', 'Н': '(^_^)Н',
+    'О': '(^_^)О', 'П': '(^_^)П', 'Р': '(^_^)Р', 'С': '(^_^)С', 'Т': '(^_^)Т',
+    'У': '(^_^)У', 'Ф': '(^_^)Ф', 'Х': '(^_^)Х', 'Ц': '(^_^)Ц', 'Ч': '(^_^)Ч',
+    'Ш': '(^_^)Ш', 'Щ': '(^_^)Щ', 'Ъ': '(^_^)Ъ', 'Ы': '(^_^)Ы', 'Ь': '(^_^)Ь',
+    'Э': '(^_^)Э', 'Ю': '(^_^)Ю', 'Я': '(^_^)Я'
 }
 
 def dancing_men_encrypt(text):
@@ -101,15 +98,14 @@ def dancing_men_encrypt(text):
 # ============================================
 # 5. Шифр Полибия
 # ============================================
-POLYBIUS_SQUARE = {
-    'А': '11', 'Б': '12', 'В': '13', 'Г': '14', 'Д': '15',
-    'Е': '21', 'Ж': '22', 'З': '23', 'И': '24', 'Й': '25',
-    'К': '26', 'Л': '31', 'М': '32', 'Н': '33', 'О': '34',
-    'П': '35', 'Р': '36', 'С': '41', 'Т': '42', 'У': '43',
-    'Ф': '44', 'Х': '45', 'Ц': '46', 'Ч': '51', 'Ш': '52',
-    'Щ': '53', 'Ъ': '54', 'Ы': '55', 'Ь': '56', 'Э': '61',
-    'Ю': '62', 'Я': '63'
-}
+POLYBIUS_SQUARE = {}
+row, col = 1, 1
+for letter in ALPHABET:
+    POLYBIUS_SQUARE[letter] = f"{row}{col}"
+    col += 1
+    if col > 6:
+        col = 1
+        row += 1
 
 REVERSE_POLYBIUS = {v: k for k, v in POLYBIUS_SQUARE.items()}
 
@@ -173,11 +169,15 @@ def rail_fence_decrypt(text, rails=3):
 def vernam_encrypt(text, key):
     result = ""
     for i, char in enumerate(text.upper()):
-        if char.isalpha():
-            char_code = ord(char) - ord('А')
-            key_code = ord(key[i % len(key)].upper()) - ord('А')
-            encrypted_code = char_code ^ key_code
-            result += f"{encrypted_code:02X} "
+        if char in ALPHABET:
+            char_code = ALPHABET.index(char)
+            key_char = key[i % len(key)].upper()
+            if key_char in ALPHABET:
+                key_code = ALPHABET.index(key_char)
+                encrypted_code = char_code ^ key_code
+                result += f"{encrypted_code:02X} "
+            else:
+                result += char + " "
         else:
             result += char + " "
     return result.strip()
@@ -186,12 +186,16 @@ def vernam_decrypt(text, key):
     result = ""
     codes = text.split()
     for i, code in enumerate(codes):
-        if code.isalnum() and len(code) == 2:
+        try:
             encrypted_code = int(code, 16)
-            key_code = ord(key[i % len(key)].upper()) - ord('А')
-            decrypted_code = encrypted_code ^ key_code
-            result += chr(ord('А') + decrypted_code)
-        else:
+            key_char = key[i % len(key)].upper()
+            if key_char in ALPHABET:
+                key_code = ALPHABET.index(key_char)
+                decrypted_code = encrypted_code ^ key_code
+                result += ALPHABET[decrypted_code % len(ALPHABET)]
+            else:
+                result += code
+        except ValueError:
             result += code
     return result
 
@@ -201,12 +205,18 @@ def vernam_decrypt(text, key):
 # ============================================
 MORSE_CODE = {
     'А': '.-', 'Б': '-...', 'В': '.--', 'Г': '--.', 'Д': '-..',
-    'Е': '.', 'Ж': '...-', 'З': '--..', 'И': '..', 'Й': '.---',
-    'К': '-.-', 'Л': '.-..', 'М': '--', 'Н': '-.', 'О': '---',
-    'П': '.--.', 'Р': '.-.', 'С': '...', 'Т': '-', 'У': '..-',
-    'Ф': '..-.', 'Х': '....', 'Ц': '-.-.', 'Ч': '---.', 'Ш': '----',
-    'Щ': '--.-', 'Ъ': '--.--', 'Ы': '-.--', 'Ь': '-..-', 'Э': '..-..',
-    'Ю': '..--', 'Я': '.-.-',
+    'Е': '.', 'Ё': '.', 'Ж': '...-', 'З': '--..', 'И': '..',
+    'Й': '.---', 'К': '-.-', 'Л': '.-..', 'М': '--', 'Н': '-.',
+    'О': '---', 'П': '.--.', 'Р': '.-.', 'С': '...', 'Т': '-',
+    'У': '..-', 'Ф': '..-.', 'Х': '....', 'Ц': '-.-.', 'Ч': '---.',
+    'Ш': '----', 'Щ': '--.-', 'Ъ': '--.--', 'Ы': '-.--', 'Ь': '-..-',
+    'Э': '..-..', 'Ю': '..--', 'Я': '.-.-',
+    'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.',
+    'F': '..-.', 'G': '--.', 'H': '....', 'I': '..', 'J': '.---',
+    'K': '-.-', 'L': '.-..', 'M': '--', 'N': '-.', 'O': '---',
+    'P': '.--.', 'Q': '--.-', 'R': '.-.', 'S': '...', 'T': '-',
+    'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-', 'Y': '-.--',
+    'Z': '--..',
     '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
     '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
     ' ': '/'
@@ -247,8 +257,8 @@ def menu():
         print("3. Шифр Атбаш")
         print("4. Пляшущие человечки")
         print("5. Шифр Полибия")
-        print("6. Rail Fence (Железнодорожная изгородь)")
-        print("7. Шифр Вернама (XOR)")
+        print("6. Rail Fence")
+        print("7. Шифр Вернама")
         print("8. Азбука Морзе")
         print("0. Выход")
         print("-" * 50)
